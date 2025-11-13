@@ -3,6 +3,7 @@ from sentence_transformers import SentenceTransformer
 import psycopg2
 from psycopg2.extras import execute_values
 import numpy as np
+import os
 
 # Load embedding model (e.g., all-MiniLM-L6-v2 which has 384 dimensions)
 # Or use OpenAIEmbeddings (1536 dimensions)
@@ -56,10 +57,21 @@ def store_embeddings(chunks):
     cur.close()
     conn.close()
 
-# Main execution flow (on Windows, ensure paths are correct)
-pdf_file_path = "C:\\Users\\deenayak\\ClaudeFiles\\6-TradingManager.pdf"
-chunks = extract_text_from_pdf(pdf_file_path)
-chunks_with_embeddings = generate_embeddings(chunks)
-store_embeddings(chunks_with_embeddings)
+if __name__ == "__main__":
 
-print(f"Stored {len(chunks_with_embeddings)} embeddings in the database.")
+    input_folder = "C:\\Users\\deenayak\\ClaudeFiles"
+
+    for root, _, files in os.walk(input_folder):
+        for file in files:
+            if file.endswith('.pdf'):
+                pdf_path = os.path.join(root, file)
+
+                print(pdf_path)
+
+                chunks = extract_text_from_pdf(pdf_path)
+                chunks_with_embeddings = generate_embeddings(chunks)
+                store_embeddings(chunks_with_embeddings)
+
+                print(f"Stored {len(chunks_with_embeddings)} embeddings in the database.")
+
+                
