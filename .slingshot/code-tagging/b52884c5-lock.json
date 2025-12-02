@@ -1,0 +1,255 @@
+{
+  "vectoroperations.py": {
+    "f": "vectoroperations.py",
+    "p": "vectoroperations.py",
+    "v": "v1",
+    "c": {
+      "1ed63e": {
+        "user": "Deepti Nayak",
+        "model": "gpt-4o",
+        "extraContext": "tbd",
+        "timestamp": 1764158435,
+        "hash": "46d2895a",
+        "messageId": "system_1ecb9c70-cabf-11f0-adb2-51102eb28a73",
+        "codeBlockId": "system_1ecb9c70-cabf-11f0-adb2-51102eb28a73-Codeblock-2",
+        "isActive": true,
+        "type": "insertCode"
+      },
+      "3ae066": {
+        "user": "Deepti Nayak",
+        "model": "gpt-4o",
+        "extraContext": "tbd",
+        "timestamp": 1764158446,
+        "hash": "de30b6aa",
+        "messageId": "system_e6e045e0-cabe-11f0-adb2-51102eb28a73",
+        "codeBlockId": "system_e6e045e0-cabe-11f0-adb2-51102eb28a73-Codeblock-1",
+        "isActive": true,
+        "type": "insertCode"
+      }
+    },
+    "l": {
+      "0": {
+        "chunkId": "3ae066",
+        "hash": "568f5534",
+        "encoded": "import%20pdfplumber",
+        "prevChunkIds": []
+      },
+      "1": {
+        "chunkId": "3ae066",
+        "hash": "0330cd9e",
+        "encoded": "from%20sentence_transformers%20import%20SentenceTransformer",
+        "prevChunkIds": []
+      },
+      "2": {
+        "chunkId": "3ae066",
+        "hash": "484dc31e",
+        "encoded": "import%20psycopg2",
+        "prevChunkIds": []
+      },
+      "3": {
+        "chunkId": "3ae066",
+        "hash": "43b01aff",
+        "encoded": "from%20psycopg2.extras%20import%20execute_values",
+        "prevChunkIds": []
+      },
+      "4": {
+        "chunkId": "3ae066",
+        "hash": "48761553",
+        "encoded": "import%20numpy%20as%20np",
+        "prevChunkIds": []
+      },
+      "5": {
+        "chunkId": "1ed63e",
+        "hash": "79ed4114",
+        "encoded": "import%20os",
+        "prevChunkIds": []
+      },
+      "8": {
+        "chunkId": "3ae066",
+        "hash": "fee75de0",
+        "encoded": "from%20pgvector.psycopg2%20import%20register_vector",
+        "prevChunkIds": []
+      },
+      "9": {
+        "chunkId": "3ae066",
+        "hash": "3c03eba3",
+        "encoded": "from%20openai%20import%20OpenAI",
+        "prevChunkIds": []
+      },
+      "14": {
+        "chunkId": "3ae066",
+        "hash": "b9023da1",
+        "encoded": "#%20CHANGE:%20Parameterize%20configuration%20values%20using%20environment%20variables%20or%20function%20parameters",
+        "prevChunkIds": []
+      },
+      "15": {
+        "chunkId": "3ae066",
+        "hash": "cdc976df",
+        "encoded": "def%20get_openai_client(api_key,%20base_url):",
+        "prevChunkIds": []
+      },
+      "16": {
+        "chunkId": "3ae066",
+        "hash": "f3581f0e",
+        "encoded": "return%20OpenAI(api_key=api_key,%20base_url=base_url)",
+        "prevChunkIds": []
+      },
+      "18": {
+        "chunkId": "3ae066",
+        "hash": "19b86b16",
+        "encoded": "def%20get_db_connection(db_name,%20db_user,%20db_password,%20db_host,%20db_port):",
+        "prevChunkIds": []
+      },
+      "19": {
+        "chunkId": "3ae066",
+        "hash": "6f991f44",
+        "encoded": "return%20psycopg2.connect(dbname=db_name,%20user=db_user,%20password=db_password,%20host=db_host,%20port=db_port)",
+        "prevChunkIds": []
+      },
+      "24": {
+        "chunkId": "3ae066",
+        "hash": "1f94279a",
+        "encoded": "for%20chunk%20in%20chunks:",
+        "prevChunkIds": []
+      },
+      "25": {
+        "chunkId": "3ae066",
+        "hash": "d392c3fc",
+        "encoded": "chunk%5B'embedding'%5D%20=%20model.encode(chunk%5B'content'%5D).tolist()",
+        "prevChunkIds": []
+      },
+      "26": {
+        "chunkId": "3ae066",
+        "hash": "f02dfdbd",
+        "encoded": "return%20chunks",
+        "prevChunkIds": []
+      },
+      "28": {
+        "chunkId": "3ae066",
+        "hash": "5daa3c32",
+        "encoded": "def%20search_similar_documents(query_text,%20model,%20db_name,%20db_user,%20db_password,%20db_host,%20db_port):",
+        "prevChunkIds": []
+      },
+      "29": {
+        "chunkId": "3ae066",
+        "hash": "6b2d3a1f",
+        "encoded": "conn%20=%20get_db_connection(db_name,%20db_user,%20db_password,%20db_host,%20db_port)",
+        "prevChunkIds": []
+      },
+      "30": {
+        "chunkId": "3ae066",
+        "hash": "effe48d8",
+        "encoded": "cur%20=%20conn.cursor()",
+        "prevChunkIds": []
+      },
+      "32": {
+        "chunkId": "3ae066",
+        "hash": "bab44ccd",
+        "encoded": "query_content%20=%20%5B%7B'content':%20query_text%7D%5D",
+        "prevChunkIds": []
+      },
+      "33": {
+        "chunkId": "3ae066",
+        "hash": "519259a9",
+        "encoded": "query_embedding%20=%20generate_embeddings(query_content,%20model)",
+        "prevChunkIds": []
+      },
+      "45": {
+        "chunkId": "3ae066",
+        "hash": "b2d88d8e",
+        "encoded": "results%20=%20cur.fetchall()",
+        "prevChunkIds": []
+      },
+      "49": {
+        "chunkId": "3ae066",
+        "hash": "64c8566b",
+        "encoded": "cur.close()",
+        "prevChunkIds": []
+      },
+      "50": {
+        "chunkId": "3ae066",
+        "hash": "bb7ad01a",
+        "encoded": "conn.close()",
+        "prevChunkIds": []
+      },
+      "62": {
+        "chunkId": "3ae066",
+        "hash": "5d407cdf",
+        "encoded": "response%20=%20llm_client.chat.completions.create(",
+        "prevChunkIds": []
+      },
+      "64": {
+        "chunkId": "3ae066",
+        "hash": "dc562678",
+        "encoded": "messages=%5B",
+        "prevChunkIds": []
+      },
+      "65": {
+        "chunkId": "3ae066",
+        "hash": "778ae784",
+        "encoded": "%7B%22role%22:%20%22system%22,%20%22content%22:%20%22You%20are%20a%20helpful%20assistant%20that%20answers%20questions%20based%20on%20the%20provided%20context.%22%7D,",
+        "prevChunkIds": []
+      },
+      "66": {
+        "chunkId": "3ae066",
+        "hash": "26c9e1d0",
+        "encoded": "%7B%22role%22:%20%22user%22,%20%22content%22:%20prompt%7D",
+        "prevChunkIds": []
+      },
+      "67": {
+        "chunkId": "3ae066",
+        "hash": "b911d470",
+        "encoded": "%5D",
+        "prevChunkIds": []
+      },
+      "68": {
+        "chunkId": "3ae066",
+        "hash": "7ddc7466",
+        "encoded": ")",
+        "prevChunkIds": []
+      },
+      "69": {
+        "chunkId": "3ae066",
+        "hash": "3a227cd8",
+        "encoded": "return%20response.choices%5B0%5D.message.content",
+        "prevChunkIds": []
+      },
+      "114": {
+        "chunkId": "3ae066",
+        "hash": "75ad5af5",
+        "encoded": "if%20__name__%20==%20%22__main__%22:",
+        "prevChunkIds": []
+      },
+      "115": {
+        "chunkId": "3ae066",
+        "hash": "4fb0ff7c",
+        "encoded": "#%20CHANGE:%20Use%20environment%20variables%20or%20input%20parameters%20for%20configuration",
+        "prevChunkIds": []
+      },
+      "116": {
+        "chunkId": "1ed63e",
+        "hash": "bd41c126",
+        "encoded": "api_key%20=%20os.getenv(%22OPENAI_API_KEY%22)",
+        "prevChunkIds": []
+      },
+      "117": {
+        "chunkId": "1ed63e",
+        "hash": "b2d035ac",
+        "encoded": "base_url%20=%20os.getenv(%22OPENAI_BASE_URL%22)",
+        "prevChunkIds": []
+      },
+      "126": {
+        "chunkId": "3ae066",
+        "hash": "d73107d4",
+        "encoded": "client%20=%20get_openai_client(api_key,%20base_url)",
+        "prevChunkIds": []
+      },
+      "139": {
+        "chunkId": "3ae066",
+        "hash": "6e0b9990",
+        "encoded": "print%20(%22----------------%22)",
+        "prevChunkIds": []
+      }
+    }
+  }
+}

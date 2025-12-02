@@ -1,0 +1,78 @@
+{  
+  "name": "Trading and Market Fundamentals",
+  "level": 1,
+  "order_index": 100,
+  "children": [
+    {
+      "name": "Evolution of Trading",
+      "level": 2,
+      "order_index": 1000,
+      "children": [
+        {
+          "name": "Introduction",
+          "level": 3,
+          "order_index": 1010
+        },
+        {
+          "name": "History",
+          "level": 3,
+          "order_index": 1020
+        }
+      ]
+    },
+    {
+      "name": "Commodity Segments",
+      "level": 2,
+      "order_index":2000,
+      "children": [
+        {
+          "name": "Introduction",
+          "level": 3,
+          "order_index":2010
+        },
+        {
+          "name": "Energy",
+          "level": 3,
+          "order_index":2020
+        },
+        {
+          "name": "Ags",
+          "level": 3,
+          "order_index":2030
+        },        
+        {          
+          "name": "Metals",
+          "level": 3,
+          "order_index":2040
+        }
+      ]
+    },
+    {
+      "name": "Market Players",
+      "level": 2,
+      "order_index":3000,
+      "children": [
+        {
+          "name": "Introduction",
+          "level": 3,
+          "order_index":3010
+        },
+        {
+          "name": "Direct Market Participants",
+          "level": 3,
+          "order_index":3020
+        },
+        {
+          "name": "Financial Participants",
+          "level": 3,
+          "order_index":3030
+        },
+        {
+          "name": "Intermediaries",
+          "level": 3,
+          "order_index":3040
+        }
+      ]
+    }    
+  ]
+}

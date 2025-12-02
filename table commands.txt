@@ -1,0 +1,146 @@
+DROP TABLE training_content;
+DROP TABLE taxonomy;
+DROP TABLE content_prompt_link;
+DROP TABLE taxonomy;
+
+CREATE TABLE taxonomy (
+    id SERIAL PRIMARY KEY,
+    parent_id INT REFERENCES taxonomy(id) ON DELETE CASCADE,
+    level INT NOT NULL,             
+    name TEXT NOT NULL,
+    order_index INT,
+    UNIQUE(name, parent_id) 
+);
+
+CREATE TABLE training_content (
+    id bigserial PRIMARY KEY,
+    taxonomy_id INT REFERENCES taxonomy(id) ON DELETE SET NULL,
+    content text,
+    embedding vector( 384 ) 
+);
+
+CREATE TABLE prompt (
+    id bigserial PRIMARY KEY,
+    title text,
+    background text,
+    instruction text,
+    output_format text,
+    constraints text
+);
+
+CREATE TABLE content_prompt_link (
+    id SERIAL PRIMARY KEY,
+    content_id INT NOT NULL REFERENCES training_content(id),
+    prompt_id INT NOT NULL REFERENCES prompt(id),
+    created_at TIMESTAMP DEFAULT NOW(),
+    UNIQUE (content_id, prompt_id)
+);
+
+INSERT INTO prompt 
+(title, background, instruction, output_format, constraints)
+VALUES
+('Default',
+ 'You are a beginner in trading and risk management domain.',
+ 'Provide a structured explanation and summarize each in bullet points, covering: definition and key concepts',
+ 'Use concise, professional bullet points, Keep each section clear and consistent in structure.',
+ 'Do not include details outside the list'
+);
+
+INSERT INTO prompt 
+(title, background, instruction, output_format, constraints)
+VALUES
+('evolution',
+ 'You are a beginner in trading and risk management domain.',
+ 'Provide a structured explanation and summarize each in bullet points, covering: definition, key concepts, market drivers and a simple example',
+ 'Use concise, professional bullet points, Keep each section clear and consistent in structure.',
+ 'Do not include details outside the list'
+);
+
+INSERT INTO prompt 
+(title, background, instruction, output_format, constraints)
+VALUES
+('introduction',
+ 'You are a beginner in trading and risk management domain.',
+ 'Provide a structured explanation and summarize each in bullet points, covering: definition, broad classification, role in global economy, importance',
+ 'Use concise, professional bullet points, Keep each section clear and consistent in structure.',
+ 'Do not include details outside the list'
+);
+
+INSERT INTO prompt 
+(title, background, instruction, output_format, constraints)
+VALUES
+('commodity segment details',
+ 'You are a beginner in trading and risk management domain.',
+ 'Provide a structured explanation and summarize each in bullet points, covering: definition, broad classification, economic significance, Key market drivers, How it interrelates with other commodities in portfolios and risk management.',
+ 'Use concise, professional bullet points, Keep each section clear and consistent in structure.',
+ 'Do not include details outside the list'
+);
+
+INSERT INTO prompt 
+(title, background, instruction, output_format, constraints)
+VALUES
+('market player details',
+ 'You are a beginner in trading and risk management domain.',
+ 'Provide a structured explanation and summarize each in bullet points, covering: definition, key functions and motivations, top 3 global market players how each participant influences market liquidity, price formation, and risk.',
+ 'Use concise, professional bullet points, Keep each section clear and consistent in structure.',
+ 'Do not include details outside the list'
+);
+
+INSERT INTO content_prompt_link (content_id, prompt_id) VALUES 
+(6,2),
+(8,2),
+(1,4),
+(4,4),
+(5,4),
+(11,4),
+(3,5),
+(7,5),
+(9,5),
+(2,3),
+(10,3);
+
+
+
+
+
+CREATE INDEX idx_embeddings_cosine
+ON training_content
+USING ivfflat (embedding vector_cosine_ops)
+WITH (lists = 100);
+ -----
+
+SELECT taxonomy_id, content, tax.text_rank AS text_rank 
+FROM training_content,
+(SELECT id,name ,ts_rank(to_tsvector(name), plainto_tsquery('segments'),0) as text_rank
+ FROM taxonomy
+WHERE to_tsvector('english', name) @@ phraseto_tsquery('segments') ) tax
+WHERE phraseto_tsquery('segments') @@ to_tsvector(content)
+ORDER BY text_rank DESC ;
+
+
+WITH RECURSIVE tree AS (
+    SELECT
+        id,
+        parent_id,
+        name,
+        level,
+        name AS path,
+	order_index
+    FROM taxonomy
+    WHERE parent_id IS NULL  -- root node
+
+    UNION ALL
+
+    SELECT
+        t.id,
+        t.parent_id,
+        t.name,
+        t.level,
+        tree.path || ' > ' || t.name,
+	t.order_index
+    FROM taxonomy t
+    JOIN tree ON t.parent_id = tree.id
+)
+SELECT REPEAT('   ', level - 1) || name AS hierarchy , order_index 
+FROM tree
+ORDER BY order_index, path ;

@@ -1,0 +1,30 @@
+TIME: 2025-12-02 18:09:16
+PROMPT: 
+You are a beginner in trading and risk management domain.Provide a structured explanation and summarize each in bullet points, covering: definition, broad classification, role in global economy, importance Topics to include: Segmentation of commodities. Use concise, professional bullet points, Keep each section clear and consistent in structure.Do not include details outside the list
+
+--------------------------------------------------------
+
+TIME: 2025-12-02 18:09:16
+PROMPT: 
+You are a beginner in trading and risk management domain.Provide a structured explanation and summarize each in bullet points, covering: definition, broad classification, economic significance, key market drivers, how it interrelates with other commodities in portfolios and risk management. Topics to include: Power, Natural Gas, Crude, Refined Products. Use concise, professional bullet points, Keep each section clear and consistent in structure.Do not include details outside the list
+
+--------------------------------------------------------
+
+TIME: 2025-12-02 18:09:16
+PROMPT: 
+You are a beginner in trading and risk management domain.Provide a structured explanation and summarize each in bullet points, covering: definition, broad classification, economic significance, key market drivers, how it interrelates with other commodities in portfolios and risk management. Topics to include: Coal, Emission certifications, carbon credits, GOO, RECs. Use concise, professional bullet points, Keep each section clear and consistent in structure.Do not include details outside the list
+
+--------------------------------------------------------
+
+TIME: 2025-12-02 18:09:16
+PROMPT: 
+You are a beginner in trading and risk management domain.Provide a structured explanation and summarize each in bullet points, covering: definition, broad classification, economic significance, key market drivers, how it interrelates with other commodities in portfolios and risk management. Topics to include: Grains, oilseeds, corn, soyabean, wheat, softs, coffee, sugar, cocoa, cotton, livestock, cattle, feeder cattle, dairy. Use concise, professional bullet points, Keep each section clear and consistent in structure.Do not include details outside the list
+
+--------------------------------------------------------
+
+TIME: 2025-12-02 18:09:16
+PROMPT: 
+You are a beginner in trading and risk management domain.Provide a structured explanation and summarize each in bullet points, covering: definition, broad classification, economic significance, key market drivers, how it interrelates with other commodities in portfolios and risk management. Topics to include: Base Metals, Precious Metals, Iron ore, steel billet, steel scrape,  Gold, Silver, platinum, copper, zinc, tin. Use concise, professional bullet points, Keep each section clear and consistent in structure.Do not include details outside the list
+
+--------------------------------------------------------
+
